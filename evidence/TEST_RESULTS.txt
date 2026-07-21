@@ -1,0 +1,63 @@
+DBI202 GROUP 3 - COSPLAY RENTAL DATABASE
+EXECUTABLE VERIFICATION EVIDENCE
+Captured: 2026-07-22 00:59:00 +07:00
+Target: localhost / CosplayRentalDB
+SQL Server: 16.0.1000.6 | Developer Edition (64-bit)
+Command sequence:
+  1. sqlcmd -b -i database/CosplayRentalDB_Group3.sql
+  2. sqlcmd -b -i database/CosplayRentalDB_SQL_Group3.sql
+  3. sqlcmd -b -i tests/verify_database.sql
+Exit code: 0
+
+TEST OUTPUT
+-----------
+Changed database context to 'CosplayRentalDB'.
+Status|TestName|Detail
+------|--------|------
+PASS|Catalog contains 11 application tables|
+PASS|Catalog contains 4 scalar functions|
+PASS|Catalog contains 5 stored procedures|
+PASS|Catalog contains 6 DML triggers|
+PASS|Catalog contains 4 reporting views|
+PASS|LineTotal is a persisted computed column|
+PASS|All 12 foreign keys are present|
+PASS|Redundant non-unique Users.Email index was removed|
+PASS|Seed row counts match the documented fixture|
+PASS|Seed includes a separate late-fee payment|
+PASS|Customer and staff profiles match their Users.Role values|
+PASS|Seed availability states match active rental and maintenance states|
+PASS|Rental total function calculates a valid line|
+PASS|Rental total function rejects an invalid date range|
+PASS|Rental total function rejects a negative rate|
+PASS|Late-fee function calculates overdue days|
+PASS|Late-fee function rejects a negative fee rate|
+PASS|Availability function rejects a missing variant|
+PASS|Availability function rejects an invalid date range|
+PASS|Availability function accepts a free future interval|
+PASS|Active-rental count matches the seed fixture|
+PASS|Negative payment amount is rejected|
+PASS|Returned order without ActualReturnDate is rejected|
+PASS|Duplicate variant inside one order is rejected|
+PASS|Open maintenance record with EndDate is rejected|
+PASS|Customer profile with non-customer role is rejected|
+PASS|Staff profile with non-staff role is rejected|
+PASS|User role update conflicting with subtype is rejected|
+PASS|Cancelled order detail may overlap an active order|
+PASS|Overlapping active rental detail is rejected|
+PASS|Reactivating a cancelled overlapping order is rejected|
+PASS|Active-rental limit cannot be reduced below current usage|
+PASS|Second open maintenance record for one variant is rejected|
+PASS|Maintenance conflicting with an active rental is rejected|
+PASS|Create-order procedure supports multiple variants|
+PASS|Create-order payment equals the sum of line totals|
+PASS|Create-order ExpectedReturnDate uses the latest item end date|
+PASS|Create-order procedure rejects an empty item list|
+PASS|Create-order procedure rejects a missing variant|
+PASS|Return procedure rejects a missing order|
+PASS|Return procedure rejects an order that is only reserved|
+PASS|Late return creates a pending penalty and releases inventory|
+PASS|Maintenance procedures keep record and variant state synchronized|
+PASS|Revenue procedure rejects a reversed date range|
+PASS|Deleting the final detail from an active order is rejected|
+PASS|Multiple payment records per order remain supported|
+RESULT: 46 passed, 0 failed

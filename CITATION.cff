@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If this educational project helps your work, cite the repository and all Group 3 contributors."
+title: "Cosplay Costume Rental Management Database"
+type: software
+version: 1.0.0
+date-released: 2026-07-22
+license: MIT
+authors:
+  - family-names: "Nguyễn"
+    given-names: "Đình Chương"
+  - family-names: "Cù"
+    given-names: "Xuân Thắng"
+  - family-names: "Đỗ"
+    given-names: "Nguyễn Anh Quân"
+  - family-names: "Nguyễn"
+    given-names: "Huy Trọng"
+repository-code: "https://github.com/KiritoMainBro88/SU-DBI202"
+keywords:
+  - DBI202
+  - SQL Server
+  - T-SQL
+  - relational database
+  - database design

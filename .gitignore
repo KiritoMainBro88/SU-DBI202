@@ -1,0 +1,22 @@
+# SQL Server / SSMS local state
+*.bak
+*.mdf
+*.ldf
+*.sqlproj.user
+*.suo
+
+# Generated temporary renderings and logs
+tmp/
+*.log
+__pycache__/
+*.py[cod]
+
+# Office lock files
+~$*.docx
+~$*.xlsx
+
+# OS / editor state
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

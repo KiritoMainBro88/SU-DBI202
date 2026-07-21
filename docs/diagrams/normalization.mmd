@@ -1,0 +1,14 @@
+flowchart LR
+    U["UNF rental document\nOrder header + repeating Items + repeating Payments"]
+    F["1NF flat form\nAtomic values but item/payment fan-out"]
+    O["Order fact\nRentalOrders"]
+    D["Line fact\nRentalOrderDetails"]
+    P["Payment fact\nPayments"]
+    M["Master data\nUsers, Customers, Staff, Categories, Policies, Costumes, Variants"]
+    R["Service fact\nMaintenanceRecords"]
+    U --> F
+    F --> O
+    F --> D
+    F --> P
+    F --> M
+    F --> R

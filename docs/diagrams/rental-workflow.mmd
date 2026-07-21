@@ -1,0 +1,14 @@
+flowchart TD
+    A[Receive customer and item request] --> B{Inputs valid?}
+    B -- No --> X[THROW and roll back]
+    B -- Yes --> C[Begin transaction]
+    C --> D[Lock customer and requested variants]
+    D --> E{Active-order limit available?}
+    E -- No --> X
+    E -- Yes --> F{Every date range available?}
+    F -- No --> X
+    F -- Yes --> G[Create Reserved order]
+    G --> H[Snapshot rates into details]
+    H --> I[Create Pending Rental payment]
+    I --> J[Commit and return OrderID]
+    X --> K[No partial order remains]

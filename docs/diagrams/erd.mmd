@@ -1,0 +1,86 @@
+erDiagram
+    USERS ||--o| CUSTOMERS : "has customer subtype"
+    USERS ||--o| STAFF : "has staff subtype"
+    CUSTOMERS ||--o{ RENTAL_ORDERS : places
+    STAFF o|--o{ RENTAL_ORDERS : processes
+    STAFF o|--o{ MAINTENANCE_RECORDS : performs
+    CATEGORIES ||--o{ COSTUMES : classifies
+    PRICING_POLICIES ||--o{ COSTUMES : prices
+    COSTUMES ||--|{ COSTUME_VARIANTS : has
+    RENTAL_ORDERS ||--|{ RENTAL_ORDER_DETAILS : contains
+    COSTUME_VARIANTS ||--o{ RENTAL_ORDER_DETAILS : booked_as
+    RENTAL_ORDERS ||--o{ PAYMENTS : paid_by
+    COSTUME_VARIANTS ||--o{ MAINTENANCE_RECORDS : serviced_by
+
+    USERS {
+      int UserID PK
+      nvarchar FullName
+      varchar Email UK
+      varchar Role
+    }
+    CUSTOMERS {
+      int CustomerID PK
+      int UserID FK,UK
+      int ActiveRentalLimit
+    }
+    STAFF {
+      int StaffID PK
+      int UserID FK,UK
+      nvarchar Position
+    }
+    CATEGORIES {
+      int CategoryID PK
+      nvarchar CategoryName UK
+    }
+    PRICING_POLICIES {
+      int PolicyID PK
+      decimal DailyRate
+      decimal DepositAmount
+      decimal LateFeePerDay
+    }
+    COSTUMES {
+      int CostumeID PK
+      int CategoryID FK
+      int PolicyID FK
+      nvarchar Theme
+    }
+    COSTUME_VARIANTS {
+      int VariantID PK
+      int CostumeID FK
+      varchar SizeCode
+      varchar AvailabilityStatus
+    }
+    RENTAL_ORDERS {
+      int OrderID PK
+      int CustomerID FK
+      int StaffID FK
+      varchar Status
+      date ExpectedReturnDate
+      date ActualReturnDate
+    }
+    RENTAL_ORDER_DETAILS {
+      int DetailID PK
+      int OrderID FK
+      int VariantID FK
+      date RentalStartDate
+      date RentalEndDate
+      decimal DailyRate
+      decimal DepositAmount
+      decimal LateFeePerDay
+      decimal LineTotal DERIVED
+    }
+    PAYMENTS {
+      int PaymentID PK
+      int OrderID FK
+      decimal Amount
+      varchar PaymentStatus
+      varchar PaymentType
+    }
+    MAINTENANCE_RECORDS {
+      int MaintenanceID PK
+      int VariantID FK
+      int StaffID FK
+      date StartDate
+      date EndDate
+      varchar Status
+    }
